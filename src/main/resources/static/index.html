@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bus Travel Booking Management System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">&#128652; BusGo Admin</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#summary">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="#bookingForm">New Booking</a></li>
+        <li class="nav-item"><a class="nav-link" href="#reports">Reports</a></li>
+        <li class="nav-item"><a class="nav-link" href="#records">Bookings</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+  <div class="hero mb-4">
+    <h1 class="h3 mb-1">Bus Travel Booking Management System</h1>
+    <p class="mb-0 opacity-75">Book, update, search and cancel bus tickets.</p>
+  </div>
+
+  <div id="alertBox"></div>
+
+  <section id="summary" class="row g-3 mb-4">
+    <div class="col-12 col-md-4"><div class="card stat-card"><div class="card-body">
+      <div class="text-muted">Total Bookings</div><div class="stat-value text-primary" id="statTotal">0</div></div></div></div>
+    <div class="col-12 col-md-4"><div class="card stat-card"><div class="card-body">
+      <div class="text-muted">Today's Bookings</div><div class="stat-value text-success" id="statToday">0</div></div></div></div>
+    <div class="col-12 col-md-4"><div class="card stat-card"><div class="card-body">
+      <div class="text-muted">Upcoming Journeys</div><div class="stat-value text-warning" id="statUpcoming">0</div></div></div></div>
+  </section>
+
+  <div class="row g-4">
+    <div class="col-12 col-lg-4">
+      <div class="card" id="bookingFormCard">
+        <div class="card-header" id="formTitle">Add New Booking</div>
+        <div class="card-body">
+          <form id="bookingForm" novalidate>
+            <input type="hidden" id="bookingId">
+            <div class="mb-2">
+              <label class="form-label" for="passengerName">Passenger Name</label>
+              <input type="text" class="form-control" id="passengerName" maxlength="100" required>
+              <div class="invalid-feedback">Passenger name is required.</div>
+            </div>
+            <div class="mb-2">
+              <label class="form-label" for="busNumber">Bus Number</label>
+              <input type="text" class="form-control" id="busNumber" maxlength="20" placeholder="KA19-F1234" required>
+              <div class="invalid-feedback">Bus number is required.</div>
+            </div>
+            <div class="row g-2 mb-2">
+              <div class="col-6">
+                <label class="form-label" for="source">Source</label>
+                <input type="text" class="form-control" id="source" maxlength="50" required>
+                <div class="invalid-feedback">Source is required.</div>
+              </div>
+              <div class="col-6">
+                <label class="form-label" for="destination">Destination</label>
+                <input type="text" class="form-control" id="destination" maxlength="50" required>
+                <div class="invalid-feedback" id="destFeedback">Destination is required.</div>
+              </div>
+            </div>
+            <div class="mb-2">
+              <label class="form-label" for="travelDate">Travel Date</label>
+              <input type="date" class="form-control" id="travelDate" required>
+              <div class="invalid-feedback">Travel date must be today or later.</div>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label" for="seatNumber">Seat Number (1-50)</label>
+                <input type="number" class="form-control" id="seatNumber" min="1" max="50" required>
+                <div class="invalid-feedback">Seat must be between 1 and 50.</div>
+              </div>
+              <div class="col-6">
+                <label class="form-label" for="ticketFare">Ticket Fare (&#8377;)</label>
+                <input type="number" class="form-control" id="ticketFare" min="0.01" step="0.01" required>
+                <div class="invalid-feedback">Fare must be greater than 0.</div>
+              </div>
+            </div>
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary flex-fill" id="submitBtn">Book Ticket</button>
+              <button type="button" class="btn btn-outline-secondary" id="resetBtn">Reset</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-8">
+      <div class="card mb-4" id="reports">
+        <div class="card-header">Search &amp; Reports</div>
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <label class="form-label fw-semibold">Route Report</label>
+              <div class="input-group">
+                <input type="text" class="form-control" id="rSource" placeholder="Source">
+                <input type="text" class="form-control" id="rDest" placeholder="Destination">
+                <button class="btn btn-outline-primary" id="routeBtn" type="button">Search</button>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label fw-semibold">Travel Date Report</label>
+              <div class="input-group">
+                <input type="date" class="form-control" id="rDate">
+                <button class="btn btn-outline-primary" id="dateBtn" type="button">Search</button>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label fw-semibold">Passenger Report</label>
+              <div class="input-group">
+                <input type="text" class="form-control" id="rPassenger" placeholder="Passenger name">
+                <button class="btn btn-outline-primary" id="passengerBtn" type="button">Search</button>
+              </div>
+            </div>
+            <div class="col-12 col-md-6 d-flex align-items-end">
+              <button class="btn btn-secondary w-100" id="showAllBtn" type="button">Show All Bookings</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="records">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <span id="tableTitle">All Bookings</span>
+          <div id="loader" class="spinner-border spinner-border-sm text-primary" role="status"></div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover table-striped align-middle mb-0">
+            <thead>
+              <tr><th>ID</th><th>Passenger</th><th>Bus</th><th>Source</th><th>Destination</th>
+                  <th>Date</th><th>Seat</th><th>Fare (&#8377;)</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="bookingTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="text-center py-4">Bus Travel Booking Management System &middot; Spring Boot + MySQL + Bootstrap 5</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

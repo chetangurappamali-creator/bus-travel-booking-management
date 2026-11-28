@@ -1,0 +1,502 @@
+{
+  "info": {
+    "name": "Bus_Travel_Booking_API",
+    "description": "Bus Travel Booking Management System - Spring Boot REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. POST - Add Booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/bus-bookings",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "bus-bookings"
+          ]
+        },
+        "description": "Expected 201 Created",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"passengerName\": \"Chetan Shetty\",\n  \"busNumber\": \"KA19-F1234\",\n  \"source\": \"Mangalore\",\n  \"destination\": \"Bangalore\",\n  \"travelDate\": \"2026-12-15\",\n  \"seatNumber\": 12,\n  \"ticketFare\": 850.0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "2. GET - Display All Bookings",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/bus-bookings",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "bus-bookings"
+          ]
+        },
+        "description": "Expected 200 OK"
+      }
+    },
+    {
+      "name": "3. GET - Get Booking By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/bus-bookings/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "bus-bookings",
+            "1"
+          ]
+        },
+        "description": "200 OK, or 404 if ID does not exist"
+      }
+    },
+    {
+      "name": "4. PUT - Update Booking",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/bus-bookings/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "bus-bookings",
+            "1"
+          ]
+        },
+        "description": "Expected 200 OK",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"passengerName\": \"Chetan S Shetty\",\n  \"busNumber\": \"KA19-F1234\",\n  \"source\": \"Mangalore\",\n  \"destination\": \"Bangalore\",\n  \"travelDate\": \"2026-12-15\",\n  \"seatNumber\": 14,\n  \"ticketFare\": 900.0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "5. DELETE - Cancel Booking",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/bus-bookings/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "bus-bookings",
+            "1"
+          ]
+        },
+        "description": "Expected 204 No Content (empty body)"
+      }
+    },
+    {
+      "name": "6. GET - Route Report",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/bus-bookings/reports/route?source=Mangalore&dest=Bangalore",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "bus-bookings",
+            "reports",
+            "route"
+          ],
+          "query": [
+            {
+              "key": "source",
+              "value": "Mangalore"
+            },
+            {
+              "key": "dest",
+              "value": "Bangalore"
+            }
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "7. GET - Date Report",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/bus-bookings/reports/date?travelDate=2026-12-15",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "bus-bookings",
+            "reports",
+            "date"
+          ],
+          "query": [
+            {
+              "key": "travelDate",
+              "value": "2026-12-15"
+            }
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "8. GET - Passenger Report",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/bus-bookings/reports/passenger?passengerName=Chetan",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "bus-bookings",
+            "reports",
+            "passenger"
+          ],
+          "query": [
+            {
+              "key": "passengerName",
+              "value": "Chetan"
+            }
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "Negative test examples",
+      "item": [
+        {
+          "name": "FAIL - Same source and destination (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/bus-bookings",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "bus-bookings"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"passengerName\": \"Chetan Shetty\",\n  \"busNumber\": \"KA19-F1234\",\n  \"source\": \"Mangalore\",\n  \"destination\": \"mangalore\",\n  \"travelDate\": \"2026-12-15\",\n  \"seatNumber\": 12,\n  \"ticketFare\": 850.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "FAIL - Seat 51 (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/bus-bookings",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "bus-bookings"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"passengerName\": \"Chetan Shetty\",\n  \"busNumber\": \"KA19-F1234\",\n  \"source\": \"Mangalore\",\n  \"destination\": \"Bangalore\",\n  \"travelDate\": \"2026-12-15\",\n  \"seatNumber\": 51,\n  \"ticketFare\": 850.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "FAIL - Past date (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/bus-bookings",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "bus-bookings"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"passengerName\": \"Chetan Shetty\",\n  \"busNumber\": \"KA19-F1234\",\n  \"source\": \"Mangalore\",\n  \"destination\": \"Bangalore\",\n  \"travelDate\": \"2020-01-01\",\n  \"seatNumber\": 12,\n  \"ticketFare\": 850.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "FAIL - Zero fare (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/bus-bookings",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "bus-bookings"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"passengerName\": \"Chetan Shetty\",\n  \"busNumber\": \"KA19-F1234\",\n  \"source\": \"Mangalore\",\n  \"destination\": \"Bangalore\",\n  \"travelDate\": \"2026-12-15\",\n  \"seatNumber\": 12,\n  \"ticketFare\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "FAIL - Blank passenger (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/bus-bookings",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "bus-bookings"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"passengerName\": \"   \",\n  \"busNumber\": \"KA19-F1234\",\n  \"source\": \"Mangalore\",\n  \"destination\": \"Bangalore\",\n  \"travelDate\": \"2026-12-15\",\n  \"seatNumber\": 12,\n  \"ticketFare\": 850.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "FAIL - Duplicate seat: run request 1 twice (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/bus-bookings",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "bus-bookings"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"passengerName\": \"Chetan Shetty\",\n  \"busNumber\": \"KA19-F1234\",\n  \"source\": \"Mangalore\",\n  \"destination\": \"Bangalore\",\n  \"travelDate\": \"2026-12-15\",\n  \"seatNumber\": 12,\n  \"ticketFare\": 850.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "FAIL - Booking not found (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/bus-bookings/9999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "bus-bookings",
+                "9999"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "FAIL - Invalid date format (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/bus-bookings/reports/date?travelDate=15-12-2026",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "bus-bookings",
+                "reports",
+                "date"
+              ],
+              "query": [
+                {
+                  "key": "travelDate",
+                  "value": "15-12-2026"
+                }
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    }
+  ]
+}
