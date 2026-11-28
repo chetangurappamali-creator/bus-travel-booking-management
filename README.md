@@ -108,3 +108,37 @@ Bus-Travel-Booking-Management/
     │   └── static/ index.html, css/style.css, js/app.js
     └── test/java/com/college/busbooking/service/BusBookingServiceImplTest.java
 ```
+-----------------------------------------------------------------------------------------
+Screenshots Of Outputs.
+
+1. Eclipse Project Structure
+
+URL : 
+
+2. Application Dashboard
+
+URL : 
+
+3. Create Booking API
+
+URL : 
+
+4. Display Bookings API
+
+URL : 
+
+5. MySQL Database Output
+
+URL : 
+
+6. Route Report
+
+URL : 
+
+7. Date and Passenger Reports
+
+URL : 
+
+8. Update and Cancel Operations
+
+URL : 
