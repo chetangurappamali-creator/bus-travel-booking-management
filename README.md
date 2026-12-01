@@ -108,7 +108,49 @@ Bus-Travel-Booking-Management/
     │   └── static/ index.html, css/style.css, js/app.js
     └── test/java/com/college/busbooking/service/BusBookingServiceImplTest.java
 ```
------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------
+---
+
+## Screenshots Of Outputs
+
+### 1. Eclipse Project Structure
+
+![Eclipse Project Structure](SCREENSHOTS/01-eclipse-project.png)
+
+### 2. Application Dashboard
+
+![Application Dashboard](SCREENSHOTS/02-dashboard.png)
+
+### 3. Create Booking API
+
+![Create Booking API](SCREENSHOTS/03-postman-create-booking.png)
+
+### 4. Display Bookings API
+
+![Display Bookings API](SCREENSHOTS/04-postman-get-bookings.png)
+
+### 5. MySQL Database Output
+
+![MySQL Database Output](SCREENSHOTS/05-mysql-database.png)
+
+### 6. Route Report
+
+![Route Report](SCREENSHOTS/06-route-report.png)
+
+### 7. Date and Passenger Reports
+
+![Date and Passenger Reports](SCREENSHOTS/07-report-outputs.png)
+
+### 8. Update and Cancel Operations
+
+**Update output:**
+
+![Update Output](SCREENSHOTS/09-update.png)
+
+**Cancel (delete) output:**
+
+![Delete Output](SCREENSHOTS/08-delete.png)
+----------------------------------------------------------------------------------------------------
 Screenshots Of Outputs.
 
 1. Eclipse Project Structure
@@ -146,19 +188,4 @@ URL FOR UPDATE OUTPUT : https://github.com/chetangurappamali-creator/bus-travel-
 URL FOR DELETE OUTPUT : https://github.com/chetangurappamali-creator/bus-travel-booking-management/blob/master/SCREENSHOTS/08-delete.png
 
 
-------------------------
-### 1. Eclipse Project Structure
-
-![Eclipse Project Structure](SCREENSHOTS/01-eclipse-project.png)
-
-### 2. Application Dashboard
-
-![Application Dashboard](SCREENSHOTS/02-dashboard.png)
-
-### 3. Create Booking API
-
-![Create Booking API](SCREENSHOTS/03-postman-create-booking.png)
-
-### 4. Display Bookings API
-
-![Display Bookings API](SCREENSHOTS/04-postman-get-bookings.png)
+---------------------------------------------------------------------------------------------------------------------------------------
