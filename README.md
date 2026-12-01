@@ -144,3 +144,21 @@ URL : https://github.com/chetangurappamali-creator/bus-travel-booking-management
 URL FOR UPDATE OUTPUT : https://github.com/chetangurappamali-creator/bus-travel-booking-management/blob/master/SCREENSHOTS/09-update.png
 
 URL FOR DELETE OUTPUT : https://github.com/chetangurappamali-creator/bus-travel-booking-management/blob/master/SCREENSHOTS/08-delete.png
+
+
+------------------------
+### 1. Eclipse Project Structure
+
+![Eclipse Project Structure](SCREENSHOTS/01-eclipse-project.png)
+
+### 2. Application Dashboard
+
+![Application Dashboard](SCREENSHOTS/02-dashboard.png)
+
+### 3. Create Booking API
+
+![Create Booking API](SCREENSHOTS/03-postman-create-booking.png)
+
+### 4. Display Bookings API
+
+![Display Bookings API](SCREENSHOTS/04-postman-get-bookings.png)
