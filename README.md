@@ -150,6 +150,11 @@ Bus-Travel-Booking-Management/
 **Cancel (delete) output:**
 
 ![Delete Output](SCREENSHOTS/08-delete.png)
+
+*Seat Arrangement output:**
+
+![Seat Arrangement Output](SCREENSHOTS/SeatArrangementSetup.png)
+
 ----------------------------------------------------------------------------------------------------
 Screenshots Of Outputs.
 
